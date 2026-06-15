@@ -1,0 +1,152 @@
+---
+const BOOK_URL =
+  'https://www.fresha.com/en-GB/a/area-67-barbershop-wicklow-wentworth-place-itdehli1/booking?menu=true&share=true&pId=2851656&dppub=true';
+
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/services', label: 'Services' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
+];
+---
+
+<header id="nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="flex items-center justify-between h-20">
+      <!-- Wordmark -->
+      <a href="/" class="font-display text-2xl tracking-widest text-white hover:text-[#c9a84c] transition-colors">
+        AREA 67
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-10" aria-label="Main navigation">
+        {
+          navLinks.map(({ href, label }) => (
+            <a
+              href={href}
+              class="text-sm font-medium tracking-widest uppercase text-white/80 hover:text-[#c9a84c] transition-colors"
+            >
+              {label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <!-- Book CTA + Hamburger -->
+      <div class="flex items-center gap-4">
+        <a
+          href={BOOK_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden md:inline-block btn-primary text-sm"
+        >
+          Book Now
+        </a>
+
+        <!-- Hamburger -->
+        <button
+          id="menu-toggle"
+          class="md:hidden relative w-8 h-8 flex flex-col justify-center gap-1.5 group"
+          aria-label="Toggle mobile menu"
+          aria-expanded="false"
+        >
+          <span class="hamburger-line block h-px bg-white transition-all duration-300 origin-center"></span>
+          <span class="hamburger-line block h-px bg-white transition-all duration-300"></span>
+          <span class="hamburger-line block h-px bg-white transition-all duration-300 origin-center"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Overlay Menu -->
+<div
+  id="mobile-menu"
+  class="fixed inset-0 z-40 bg-[#0a0a0a]/98 flex flex-col items-center justify-center translate-x-full transition-transform duration-500 ease-in-out"
+  aria-hidden="true"
+>
+  <nav class="flex flex-col items-center gap-8" aria-label="Mobile navigation">
+    {
+      navLinks.map(({ href, label }) => (
+        <a
+          href={href}
+          class="mobile-nav-link font-display text-5xl text-white hover:text-[#c9a84c] transition-colors"
+        >
+          {label}
+        </a>
+      ))
+    }
+    <a
+      href={BOOK_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn-primary mt-4"
+    >
+      Book Now
+    </a>
+  </nav>
+</div>
+
+<style>
+  .hamburger-open .hamburger-line:nth-child(1) {
+    transform: translateY(5px) rotate(45deg);
+  }
+  .hamburger-open .hamburger-line:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  .hamburger-open .hamburger-line:nth-child(3) {
+    transform: translateY(-5px) rotate(-45deg);
+  }
+</style>
+
+<script>
+  const nav = document.getElementById('nav')!;
+  const menuToggle = document.getElementById('menu-toggle')!;
+  const mobileMenu = document.getElementById('mobile-menu')!;
+  const mobileLinks = mobileMenu.querySelectorAll('.mobile-nav-link');
+
+  // Scroll behaviour: transparent → solid
+  const updateNav = () => {
+    if (window.scrollY > 60) {
+      nav.classList.add('bg-[#0a0a0a]/95', 'backdrop-blur-md', 'border-b', 'border-white/5');
+    } else {
+      nav.classList.remove('bg-[#0a0a0a]/95', 'backdrop-blur-md', 'border-b', 'border-white/5');
+    }
+  };
+
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+
+  // Mobile menu toggle
+  let menuOpen = false;
+  const toggleMenu = () => {
+    menuOpen = !menuOpen;
+    menuToggle.setAttribute('aria-expanded', String(menuOpen));
+    mobileMenu.setAttribute('aria-hidden', String(!menuOpen));
+
+    if (menuOpen) {
+      mobileMenu.classList.remove('translate-x-full');
+      menuToggle.classList.add('hamburger-open');
+      document.body.style.overflow = 'hidden';
+    } else {
+      mobileMenu.classList.add('translate-x-full');
+      menuToggle.classList.remove('hamburger-open');
+      document.body.style.overflow = '';
+    }
+  };
+
+  menuToggle.addEventListener('click', toggleMenu);
+
+  // Close menu on link click
+  mobileLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      if (menuOpen) toggleMenu();
+    });
+  });
+
+  // Close on Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menuOpen) toggleMenu();
+  });
+</script>

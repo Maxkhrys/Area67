@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gold: #c9a84c;
+  --color-gold-dark: #a07828;
+  --color-near-black: #0a0a0a;
+  --color-dark: #111111;
+  --color-dark-surface: #1a1a1a;
+  --color-muted: #888888;
+
+  --font-display: "Bebas Neue", "Impact", sans-serif;
+  --font-body: "Inter", "DM Sans", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background-color: #0a0a0a;
+  color: #ffffff;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Grid accent line */
+.grid-line {
+  border-color: rgba(201, 168, 76, 0.15);
+}
+
+/* Gold gradient text */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #c9a84c 0%, #e8d09a 50%, #a07828 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Noise texture overlay */
+.noise::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* CTA button */
+.btn-primary {
+  display: inline-block;
+  background: #c9a84c;
+  color: #0a0a0a;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.875rem 2.5rem;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+  font-weight: 400;
+}
+
+.btn-primary:hover {
+  background: #e8d09a;
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  display: inline-block;
+  border: 1px solid #c9a84c;
+  color: #c9a84c;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.875rem 2.5rem;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  font-weight: 400;
+}
+
+.btn-ghost:hover {
+  background: #c9a84c;
+  color: #0a0a0a;
+  transform: translateY(-2px);
+}
+
+/* GSAP initial hidden state for no-JS fallback */
+.gsap-reveal {
+  opacity: 1;
+}
+
+.js-loaded .gsap-reveal {
+  opacity: 0;
+}
+
+/* Service card */
+.service-card {
+  border: 1px solid rgba(201, 168, 76, 0.15);
+  background: #111111;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.service-card:hover {
+  border-color: rgba(201, 168, 76, 0.5);
+  transform: translateY(-4px);
+}

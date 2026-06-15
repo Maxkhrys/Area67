@@ -1,0 +1,112 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const BOOK_URL =
+  'https://www.fresha.com/en-GB/a/area-67-barbershop-wicklow-wentworth-place-itdehli1/booking?menu=true&share=true&pId=2851656&dppub=true';
+
+const services = [
+  {
+    name: 'Classic Cut',
+    price: '€25',
+    desc: 'A timeless scissor or clipper cut, tailored to your style. Includes a full consultation, wash and finish.',
+    duration: '30 min',
+  },
+  {
+    name: 'Skin Fade',
+    price: '€30',
+    desc: 'Zero to high fade with precision blending. Clean lines, sharp edges, flawless finish.',
+    duration: '45 min',
+  },
+  {
+    name: 'Scissor Cut',
+    price: '€28',
+    desc: 'Full scissor cut for a refined, natural finish. Perfect for longer styles and textured looks.',
+    duration: '40 min',
+  },
+  {
+    name: 'Beard Trim',
+    price: '€15',
+    desc: 'Shape and define your beard with a precision trim. Hot towel finish included.',
+    duration: '20 min',
+  },
+  {
+    name: 'Cut & Beard',
+    price: '€40',
+    desc: 'The full package — your haircut and beard groomed to perfection in one session.',
+    duration: '60 min',
+  },
+  {
+    name: 'Junior Cut',
+    price: '€18',
+    desc: 'Quality cuts for the younger lads. Patient, friendly service in a relaxed environment.',
+    duration: '25 min',
+  },
+];
+---
+
+<Layout title="Services" description="Area 67 Barbershop services — classic cuts, skin fades, beard grooming and more in Wicklow Town.">
+  <!-- PAGE HEADER -->
+  <section class="relative pt-36 pb-20 px-6 border-b border-white/5 overflow-hidden">
+    <div
+      class="absolute inset-0"
+      style="background-image: linear-gradient(rgba(201,168,76,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(201,168,76,0.03) 1px, transparent 1px); background-size: 80px 80px;"
+    ></div>
+    <div class="relative z-10 max-w-7xl mx-auto">
+      <p class="font-display text-[#c9a84c] tracking-[0.4em] text-sm mb-4">AREA 67 BARBERSHOP</p>
+      <h1 class="font-display text-[clamp(3rem,8vw,7rem)] text-white leading-none">Services</h1>
+      <div class="h-px w-24 bg-[#c9a84c]/40 mt-6"></div>
+    </div>
+  </section>
+
+  <!-- SERVICES GRID -->
+  <section class="py-24 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="reveal-stagger grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-white/5">
+        {
+          services.map(({ name, price, desc, duration }) => (
+            <div class="reveal-item service-card p-10 bg-[#0a0a0a] flex flex-col">
+              <div class="flex items-start justify-between mb-6">
+                <h2 class="font-display text-2xl text-white tracking-widest leading-tight">{name}</h2>
+                <span class="font-display text-3xl text-[#c9a84c] tabular-nums">{price}</span>
+              </div>
+              <div class="h-px bg-[#c9a84c]/15 mb-6"></div>
+              <p class="text-white/60 text-sm leading-relaxed flex-1 mb-8">{desc}</p>
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-white/30 tracking-widest uppercase font-display">{duration}</span>
+                <a
+                  href={BOOK_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-ghost text-xs px-5 py-2.5"
+                >
+                  Book
+                </a>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOK BANNER -->
+  <section class="py-24 px-6 bg-[#111111] border-t border-b border-white/5">
+    <div class="max-w-4xl mx-auto text-center gsap-reveal" style="opacity:0">
+      <h2 class="font-display text-[clamp(2rem,5vw,4rem)] text-white mb-6">Ready to book?</h2>
+      <p class="text-white/60 mb-10 text-lg">
+        Choose your service and book instantly via Fresha — no account required.
+      </p>
+      <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" class="btn-primary text-base px-12 py-5">
+        Book Now
+      </a>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import { initSmoothScroll } from '../scripts/smooth-scroll';
+  import { initScrollReveal } from '../scripts/animations';
+
+  initSmoothScroll();
+  initScrollReveal();
+</script>
