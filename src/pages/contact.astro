@@ -1,34 +1,164 @@
 ---
 import Layout from '../layouts/Layout.astro';
-
-const BOOK_URL =
-  'https://www.fresha.com/en-GB/a/area-67-barbershop-wicklow-wentworth-place-itdehli1/booking?menu=true&share=true&pId=2851656&dppub=true';
+const BOOK_URL = 'https://www.fresha.com/en-GB/a/area-67-barbershop-wicklow-wentworth-place-itdehli1/booking?menu=true&share=true&pId=2851656&dppub=true';
 ---
 
-<Layout title="Contact" description="Get in touch with Area 67 Barbershop in Wicklow Town. Find us at Wentworth Place.">
-  <!-- PAGE HEADER -->
-  <section class="relative pt-36 pb-20 px-6 border-b border-white/5 overflow-hidden">
-    <div
-      class="absolute inset-0"
-      style="background-image: linear-gradient(rgba(201,168,76,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(201,168,76,0.03) 1px, transparent 1px); background-size: 80px 80px;"
-    ></div>
-    <div class="relative z-10 max-w-7xl mx-auto">
-      <p class="font-display text-[#c9a84c] tracking-[0.4em] text-sm mb-4">GET IN TOUCH</p>
-      <h1 class="font-display text-[clamp(3rem,8vw,7rem)] text-white leading-none">Contact</h1>
-      <div class="h-px w-24 bg-[#c9a84c]/40 mt-6"></div>
+<style>
+  .page-header {
+    padding-top: 9rem;
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+    position: relative;
+    overflow: hidden;
+  }
+  .page-header-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.035) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+  .page-header-content { position: relative; z-index: 1; }
+  .page-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 10vw, 9rem);
+    color: #f5f0e8;
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    margin-top: 0.75rem;
+  }
+  .page-rule { width: 4rem; height: 2px; background: #c9a84c; margin-top: 1.75rem; opacity: 0.5; }
+
+  /* contact section */
+  .contact-section {
+    padding-block: clamp(4rem, 9vw, 8rem);
+    background: #080808;
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .contact-grid { grid-template-columns: 1fr; gap: 3.5rem; }
+  }
+
+  /* Info column */
+  .info-block { margin-bottom: 2.75rem; }
+  .info-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    color: #c9a84c;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 1rem;
+  }
+  .info-text {
+    font-size: 1rem;
+    color: rgba(245,240,232,0.65);
+    line-height: 1.8;
+  }
+  .info-desc {
+    font-size: 0.875rem;
+    color: rgba(245,240,232,0.45);
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+  }
+  .socials-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+  .social-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: rgba(245,240,232,0.5);
+    text-decoration: none;
+    font-size: 0.875rem;
+    letter-spacing: 0.05em;
+    transition: color 0.2s ease;
+  }
+  .social-item:hover { color: #c9a84c; }
+  .social-handle {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.15em;
+    font-size: 0.9rem;
+  }
+
+  /* Form column */
+  .form-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    color: #c9a84c;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 2rem;
+  }
+  .field { margin-bottom: 1.5rem; }
+  .field-label {
+    display: block;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.4);
+    margin-bottom: 0.5rem;
+    font-family: 'Bebas Neue', sans-serif;
+  }
+  .field-input,
+  .field-textarea {
+    width: 100%;
+    background: #111111;
+    border: 1px solid rgba(201,168,76,0.12);
+    color: #f5f0e8;
+    padding: 0.875rem 1.125rem;
+    font-size: 0.9rem;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: border-color 0.2s ease;
+    display: block;
+  }
+  .field-input::placeholder,
+  .field-textarea::placeholder { color: rgba(245,240,232,0.2); }
+  .field-input:focus,
+  .field-textarea:focus { border-color: rgba(201,168,76,0.5); }
+  .field-textarea { resize: vertical; min-height: 9rem; }
+  .form-note {
+    font-size: 0.75rem;
+    color: rgba(245,240,232,0.25);
+    text-align: center;
+    margin-top: 0.75rem;
+    line-height: 1.6;
+  }
+</style>
+
+<Layout title="Contact" description="Contact Area 67 Barbershop in Wicklow Town. Find us at Wentworth Place or book online via Fresha.">
+
+  <!-- HEADER -->
+  <section class="page-header">
+    <div class="page-header-bg"></div>
+    <div class="wrap page-header-content">
+      <span class="section-label">Get in Touch</span>
+      <h1 class="page-title">Contact</h1>
+      <div class="page-rule"></div>
     </div>
   </section>
 
-  <!-- CONTACT CONTENT -->
-  <section class="py-24 px-6">
-    <div class="max-w-7xl mx-auto">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
+  <!-- CONTACT -->
+  <section class="contact-section">
+    <div class="wrap">
+      <div class="contact-grid">
+
         <!-- Info -->
-        <div class="space-y-12 gsap-reveal" style="opacity:0">
-          <!-- Address -->
-          <div>
-            <h2 class="font-display text-[#c9a84c] tracking-[0.3em] text-sm mb-6">FIND US</h2>
-            <address class="not-italic text-white/70 text-lg leading-relaxed">
+        <div class="will-reveal">
+          <div class="info-block">
+            <span class="info-heading">Find Us</span>
+            <address class="info-text" style="font-style:normal;">
               Area 67 Barbershop<br />
               Wentworth Place<br />
               Wicklow Town<br />
@@ -36,122 +166,72 @@ const BOOK_URL =
             </address>
           </div>
 
-          <!-- Book -->
-          <div>
-            <h2 class="font-display text-[#c9a84c] tracking-[0.3em] text-sm mb-6">BOOK ONLINE</h2>
-            <p class="text-white/60 text-sm mb-4 leading-relaxed">
-              The easiest way to secure your slot — book directly via Fresha, instantly, 24/7.
-            </p>
-            <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" class="btn-primary inline-block">
+          <div class="info-block">
+            <span class="info-heading">Book Online</span>
+            <p class="info-desc">The easiest way to secure your slot. Book directly via Fresha — instant, 24/7, no account needed.</p>
+            <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" class="btn btn-gold">
               Book on Fresha
             </a>
           </div>
 
-          <!-- Socials -->
-          <div>
-            <h2 class="font-display text-[#c9a84c] tracking-[0.3em] text-sm mb-6">FOLLOW US</h2>
-            <div class="flex gap-6">
-              <a
-                href="https://www.instagram.com/area67barbershop"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="flex items-center gap-3 text-white/60 hover:text-[#c9a84c] transition-colors group"
-              >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path
-                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
-                  ></path>
-                </svg>
-                <span class="text-sm font-display tracking-widest">@area67barbershop</span>
+          <div class="info-block">
+            <span class="info-heading">Follow Us</span>
+            <div class="socials-row">
+              <a href="https://www.instagram.com/area67barbershop" target="_blank" rel="noopener noreferrer" class="social-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                <span class="social-handle">@area67barbershop</span>
               </a>
-              <a
-                href="https://www.facebook.com/area67barbershop"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="flex items-center gap-3 text-white/60 hover:text-[#c9a84c] transition-colors"
-              >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path
-                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
-                  ></path>
-                </svg>
-                <span class="text-sm font-display tracking-widest">Facebook</span>
+              <a href="https://www.facebook.com/area67barbershop" target="_blank" rel="noopener noreferrer" class="social-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                <span class="social-handle">Facebook</span>
               </a>
             </div>
           </div>
         </div>
 
-        <!-- Contact Form -->
-        <div class="gsap-reveal" style="opacity:0">
-          <h2 class="font-display text-[#c9a84c] tracking-[0.3em] text-sm mb-8">SEND A MESSAGE</h2>
-          <form
-            action="mailto:info@area67barbershop.ie"
-            method="post"
-            enctype="text/plain"
-            class="space-y-6"
-            novalidate
-          >
-            <div>
-              <label for="name" class="block text-xs text-white/50 tracking-widest uppercase font-display mb-2">
-                Name
-              </label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                required
-                autocomplete="name"
-                class="w-full bg-[#111111] border border-white/10 text-white px-5 py-4 text-sm focus:border-[#c9a84c]/60 focus:outline-none transition-colors placeholder-white/20"
-                placeholder="Your name"
-              />
+        <!-- Form -->
+        <div class="will-reveal">
+          <span class="form-heading">Send a Message</span>
+          <form action="mailto:info@area67barbershop.ie" method="post" enctype="text/plain" novalidate>
+            <div class="field">
+              <label for="name" class="field-label">Name</label>
+              <input type="text" id="name" name="name" required autocomplete="name" class="field-input" placeholder="Your name" />
             </div>
-
-            <div>
-              <label for="email" class="block text-xs text-white/50 tracking-widest uppercase font-display mb-2">
-                Email
-              </label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                required
-                autocomplete="email"
-                class="w-full bg-[#111111] border border-white/10 text-white px-5 py-4 text-sm focus:border-[#c9a84c]/60 focus:outline-none transition-colors placeholder-white/20"
-                placeholder="your@email.com"
-              />
+            <div class="field">
+              <label for="email" class="field-label">Email</label>
+              <input type="email" id="email" name="email" required autocomplete="email" class="field-input" placeholder="your@email.com" />
             </div>
-
-            <div>
-              <label for="message" class="block text-xs text-white/50 tracking-widest uppercase font-display mb-2">
-                Message
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                rows="6"
-                required
-                class="w-full bg-[#111111] border border-white/10 text-white px-5 py-4 text-sm focus:border-[#c9a84c]/60 focus:outline-none transition-colors placeholder-white/20 resize-none"
-                placeholder="How can we help?"></textarea>
+            <div class="field">
+              <label for="message" class="field-label">Message</label>
+              <textarea id="message" name="message" rows="6" required class="field-textarea" placeholder="How can we help?"></textarea>
             </div>
-
-            <button type="submit" class="btn-primary w-full text-center">
+            <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center;">
               Send Message
             </button>
-
-            <p class="text-xs text-white/30 text-center">
-              This will open your email client. For instant booking, use the Fresha button above.
-            </p>
+            <p class="form-note">Opens your email client. For instant booking, use the Fresha button.</p>
           </form>
         </div>
+
       </div>
     </div>
   </section>
+
 </Layout>
 
 <script>
-  import { initSmoothScroll } from '../scripts/smooth-scroll';
-  import { initScrollReveal } from '../scripts/animations';
-
-  initSmoothScroll();
-  initScrollReveal();
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import Lenis from 'lenis';
+  gsap.registerPlugin(ScrollTrigger);
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReduced) {
+    const lenis = new Lenis({ lerp: 0.08, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    const raf = (t: number) => { lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+  }
+  document.querySelectorAll<HTMLElement>('.will-reveal').forEach((el) => {
+    if (prefersReduced) { el.style.opacity = '1'; el.style.transform = 'none'; return; }
+    gsap.to(el, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 83%', once: true } });
+  });
 </script>

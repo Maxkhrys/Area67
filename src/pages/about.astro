@@ -1,108 +1,233 @@
 ---
 import Layout from '../layouts/Layout.astro';
-
-const BOOK_URL =
-  'https://www.fresha.com/en-GB/a/area-67-barbershop-wicklow-wentworth-place-itdehli1/booking?menu=true&share=true&pId=2851656&dppub=true';
+const BOOK_URL = 'https://www.fresha.com/en-GB/a/area-67-barbershop-wicklow-wentworth-place-itdehli1/booking?menu=true&share=true&pId=2851656&dppub=true';
 
 const values = [
-  { label: 'Craft', desc: 'Every cut is executed with precision and intentionality. No rush, no shortcuts.' },
-  { label: 'Community', desc: 'Rooted in Wicklow Town, we serve the locals who make this place great.' },
-  { label: 'Confidence', desc: 'You leave looking and feeling sharp. That\'s our standard, every single time.' },
+  { label: 'Craft', desc: 'Every cut is executed with precision and care. We take the time to get it right — no shortcuts, no rush.' },
+  { label: 'Community', desc: 'Born and built in Wicklow Town. We\'re proud to serve the locals who make this place what it is.' },
+  { label: 'Confidence', desc: 'You leave looking sharp and feeling it. That\'s our standard, every single time, for every single client.' },
+];
+
+const stats = [
+  { n: '2023', l: 'Established' },
+  { n: '3+', l: 'Expert Barbers' },
+  { n: '1000+', l: 'Happy Clients' },
+  { n: '5★', l: 'Avg. Rating' },
 ];
 ---
 
-<Layout title="About" description="About Area 67 Barbershop — a local barbershop in Wicklow Town, dedicated to craft and community.">
-  <!-- PAGE HEADER -->
-  <section class="relative pt-36 pb-20 px-6 border-b border-white/5 overflow-hidden">
-    <div
-      class="absolute inset-0"
-      style="background-image: linear-gradient(rgba(201,168,76,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(201,168,76,0.03) 1px, transparent 1px); background-size: 80px 80px;"
-    ></div>
-    <div class="relative z-10 max-w-7xl mx-auto">
-      <p class="font-display text-[#c9a84c] tracking-[0.4em] text-sm mb-4">OUR STORY</p>
-      <h1 class="font-display text-[clamp(3rem,8vw,7rem)] text-white leading-none">About Us</h1>
-      <div class="h-px w-24 bg-[#c9a84c]/40 mt-6"></div>
+<style>
+  .page-header {
+    padding-top: 9rem;
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+    position: relative;
+    overflow: hidden;
+  }
+  .page-header-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.035) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+  .page-header-content { position: relative; z-index: 1; }
+  .page-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 10vw, 9rem);
+    color: #f5f0e8;
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    margin-top: 0.75rem;
+  }
+  .page-rule { width: 4rem; height: 2px; background: #c9a84c; margin-top: 1.75rem; opacity: 0.5; }
+
+  /* story section */
+  .story-section {
+    padding-block: clamp(4rem, 9vw, 8rem);
+    background: #080808;
+  }
+  .story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .story-grid { grid-template-columns: 1fr; gap: 3rem; }
+  }
+  .story-year {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    color: #c9a84c;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .story-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.25rem, 4vw, 3.5rem);
+    letter-spacing: 0.04em;
+    color: #f5f0e8;
+    line-height: 1.05;
+    margin-bottom: 2rem;
+  }
+  .story-body p {
+    font-size: 0.95rem;
+    color: rgba(245,240,232,0.62);
+    line-height: 1.8;
+    margin-bottom: 1.25rem;
+  }
+
+  /* values */
+  .values-stack { display: flex; flex-direction: column; gap: 1px; background: rgba(201,168,76,0.08); }
+  .value-item {
+    background: #0f0f0f;
+    padding: 2rem 2.25rem;
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    transition: background 0.25s ease;
+  }
+  .value-item:hover { background: #151515; }
+  .value-icon {
+    font-size: 1.1rem;
+    color: rgba(201,168,76,0.35);
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+    transition: color 0.25s ease;
+  }
+  .value-item:hover .value-icon { color: rgba(201,168,76,0.7); }
+  .value-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.1em;
+    color: #f5f0e8;
+    margin-bottom: 0.4rem;
+  }
+  .value-desc {
+    font-size: 0.875rem;
+    color: rgba(245,240,232,0.5);
+    line-height: 1.7;
+  }
+
+  /* stats strip */
+  .stats-strip {
+    background: #0d0d0d;
+    border-top: 1px solid rgba(201,168,76,0.08);
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+    padding-block: 0;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(201,168,76,0.08);
+  }
+  @media (max-width: 640px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+  .stat-item {
+    background: #0d0d0d;
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+  .stat-n {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.25rem, 4vw, 3.5rem);
+    color: #c9a84c;
+    line-height: 1;
+    display: block;
+  }
+  .stat-l {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.35);
+    margin-top: 0.5rem;
+    display: block;
+    font-family: 'Bebas Neue', sans-serif;
+  }
+</style>
+
+<Layout title="About" description="About Area 67 Barbershop — a local barbershop in Wicklow Town. Est. 2023.">
+
+  <!-- HEADER -->
+  <section class="page-header">
+    <div class="page-header-bg"></div>
+    <div class="wrap page-header-content">
+      <span class="section-label">Our Story</span>
+      <h1 class="page-title">About Us</h1>
+      <div class="page-rule"></div>
     </div>
   </section>
 
   <!-- STORY -->
-  <section class="py-24 px-6">
-    <div class="max-w-7xl mx-auto">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
-        <!-- Text -->
-        <div class="gsap-reveal" style="opacity:0">
-          <p class="font-display text-[#c9a84c] tracking-[0.3em] text-sm mb-6">EST. 2023</p>
-          <h2 class="font-display text-[clamp(2rem,4vw,3.5rem)] text-white leading-tight mb-8">
-            Wicklow's home for sharp cuts
-          </h2>
-          <div class="space-y-5 text-white/65 leading-relaxed text-[1.05rem]">
-            <p>
-              Area 67 Barbershop opened its doors in 2023 with a single goal: bring genuinely world-class barbering to the heart of Wicklow Town. No gimmicks, no fuss — just exceptional craft in a space that feels like yours.
-            </p>
-            <p>
-              We're a local shop built on trust, skill, and a love for the trade. Our team takes the time to understand what you want and delivers it with care. Whether you're in for a quick tidy-up or a full transformation, you'll leave looking and feeling your best.
-            </p>
-            <p>
-              From skin fades to classic cuts, from beard grooming to junior appointments — we cater to everyone. The barbershop has always been a place where men unwind and leave better than they arrived. That's the tradition we carry forward.
-            </p>
-            <p>
-              We're proud to be part of Wicklow Town's community and grateful for every client who walks through our door. Come in, take a seat, and let us do the rest.
-            </p>
+  <section class="story-section">
+    <div class="wrap">
+      <div class="story-grid">
+        <!-- Left: Text -->
+        <div class="will-reveal">
+          <span class="story-year">Est. 2023 — Wicklow Town</span>
+          <h2 class="story-title">Wicklow's home for sharp cuts</h2>
+          <div class="story-body">
+            <p>Area 67 Barbershop opened its doors in 2023 with a single goal: bring genuinely world-class barbering to the heart of Wicklow Town. No gimmicks, no fuss — just exceptional craft in a space that feels like yours.</p>
+            <p>We're a local shop built on trust, skill, and a love for the trade. Our team takes the time to understand exactly what you want and delivers it with care — whether you're in for a quick tidy-up or a full transformation.</p>
+            <p>From skin fades to classic cuts, from beard grooming to junior appointments, we cater to everyone. The barbershop has always been a place where men unwind and leave better than they arrived. That's the tradition we carry forward.</p>
+            <p>We're proud to be part of Wicklow Town's community and grateful for every client who trusts us with their look. Come in, take a seat, and let us take care of the rest.</p>
           </div>
-
-          <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" class="btn-primary inline-block mt-10">
+          <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="margin-top:2rem;">
             Book an Appointment
           </a>
         </div>
 
-        <!-- Values -->
-        <div class="reveal-stagger space-y-px">
-          {
-            values.map(({ label, desc }) => (
-              <div class="reveal-item p-8 border border-white/5 bg-[#111111] group hover:border-[#c9a84c]/30 transition-colors">
-                <div class="flex items-start gap-6">
-                  <div class="text-[#c9a84c]/40 font-display text-5xl leading-none group-hover:text-[#c9a84c]/70 transition-colors">
-                    ✦
-                  </div>
-                  <div>
-                    <h3 class="font-display text-xl text-white tracking-widest mb-3">{label}</h3>
-                    <p class="text-white/55 text-sm leading-relaxed">{desc}</p>
-                  </div>
+        <!-- Right: Values -->
+        <div class="will-reveal">
+          <div class="values-stack">
+            {values.map(({ label, desc }) => (
+              <div class="value-item">
+                <span class="value-icon" aria-hidden="true">✦</span>
+                <div>
+                  <p class="value-label">{label}</p>
+                  <p class="value-desc">{desc}</p>
                 </div>
               </div>
-            ))
-          }
+            ))}
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- STATS -->
-  <section class="py-20 px-6 border-t border-b border-white/5 bg-[#111111]">
-    <div class="max-w-7xl mx-auto">
-      <div class="reveal-stagger grid grid-cols-2 md:grid-cols-4 gap-px bg-white/5">
-        {
-          [
-            { number: '2023', label: 'Est.' },
-            { number: '3+', label: 'Specialist Barbers' },
-            { number: '1000+', label: 'Happy Clients' },
-            { number: '5★', label: 'Average Rating' },
-          ].map(({ number, label }) => (
-            <div class="reveal-item p-10 bg-[#111111] text-center">
-              <p class="font-display text-[clamp(2rem,4vw,3.5rem)] text-[#c9a84c]">{number}</p>
-              <p class="text-white/50 text-xs tracking-widest uppercase mt-2 font-display">{label}</p>
-            </div>
-          ))
-        }
+  <section class="stats-strip">
+    <div class="wrap" style="padding-block:0;">
+      <div class="stats-grid">
+        {stats.map(({ n, l }) => (
+          <div class="stat-item will-reveal">
+            <span class="stat-n">{n}</span>
+            <span class="stat-l">{l}</span>
+          </div>
+        ))}
       </div>
     </div>
   </section>
+
 </Layout>
 
 <script>
-  import { initSmoothScroll } from '../scripts/smooth-scroll';
-  import { initScrollReveal } from '../scripts/animations';
-
-  initSmoothScroll();
-  initScrollReveal();
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import Lenis from 'lenis';
+  gsap.registerPlugin(ScrollTrigger);
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReduced) {
+    const lenis = new Lenis({ lerp: 0.08, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    const raf = (t: number) => { lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+  }
+  document.querySelectorAll<HTMLElement>('.will-reveal').forEach((el) => {
+    if (prefersReduced) { el.style.opacity = '1'; el.style.transform = 'none'; return; }
+    gsap.to(el, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 83%', once: true } });
+  });
 </script>

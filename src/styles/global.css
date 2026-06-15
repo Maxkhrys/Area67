@@ -1,138 +1,180 @@
 @import "tailwindcss";
 
-@theme {
-  --color-gold: #c9a84c;
-  --color-gold-dark: #a07828;
-  --color-near-black: #0a0a0a;
-  --color-dark: #111111;
-  --color-dark-surface: #1a1a1a;
-  --color-muted: #888888;
-
-  --font-display: "Bebas Neue", "Impact", sans-serif;
-  --font-body: "Inter", "DM Sans", sans-serif;
+/* ─── Design tokens ───────────────────────────────────── */
+:root {
+  --gold:        #c9a84c;
+  --gold-light:  #e8d49e;
+  --gold-dark:   #a07828;
+  --bg:          #080808;
+  --bg-alt:      #0f0f0f;
+  --bg-card:     #111111;
+  --text:        #f5f0e8;
+  --text-muted:  #777777;
+  --border:      rgba(201, 168, 76, 0.12);
+  --border-hover:rgba(201, 168, 76, 0.45);
+  --max-w:       1280px;
+  --px:          clamp(1.25rem, 5vw, 5rem);
+  --section-py:  clamp(4rem, 10vw, 8rem);
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+/* ─── Reset / base ────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html {
+  overflow-x: clip;
   scroll-behavior: smooth;
+  font-size: 16px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
 
 body {
-  background-color: #0a0a0a;
-  color: #ffffff;
-  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', 'DM Sans', system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  min-height: 100svh;
 }
 
+img, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+
+/* ─── Typography ──────────────────────────────────────── */
 .font-display {
-  font-family: var(--font-display);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-family: 'Bebas Neue', 'Impact', sans-serif;
+  letter-spacing: 0.04em;
 }
 
-/* Grid accent line */
-.grid-line {
-  border-color: rgba(201, 168, 76, 0.15);
+h1, h2, h3 { line-height: 1.1; }
+
+/* ─── Layout helpers ──────────────────────────────────── */
+.wrap {
+  width: 100%;
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-inline: var(--px);
 }
 
-/* Gold gradient text */
-.text-gold-gradient {
-  background: linear-gradient(135deg, #c9a84c 0%, #e8d09a 50%, #a07828 100%);
+.section {
+  padding-block: var(--section-py);
+  overflow-x: clip;
+}
+
+/* ─── Grid decorative overlay ─────────────────────────── */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(201,168,76,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* ─── Gold gradient text ──────────────────────────────── */
+.gold-text {
+  background: linear-gradient(140deg, var(--gold-light) 0%, var(--gold) 45%, var(--gold-dark) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-/* Noise texture overlay */
-.noise::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 9999;
-  opacity: 0.4;
+/* ─── Divider ─────────────────────────────────────────── */
+.gold-rule {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--gold);
+}
+.gold-rule::before,
+.gold-rule::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.3;
 }
 
-/* CTA button */
-.btn-primary {
-  display: inline-block;
-  background: #c9a84c;
-  color: #0a0a0a;
-  font-family: var(--font-display);
+/* ─── Buttons ─────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: 'Bebas Neue', sans-serif;
   font-size: 1rem;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  padding: 0.875rem 2.5rem;
-  text-decoration: none;
-  transition: background 0.2s ease, transform 0.2s ease;
-  font-weight: 400;
+  padding: 1rem 2.75rem;
+  cursor: pointer;
+  transition: transform 0.22s ease, background 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+  white-space: nowrap;
+  border: none;
+  outline: none;
+  line-height: 1;
 }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
 
-.btn-primary:hover {
-  background: #e8d09a;
-  transform: translateY(-2px);
+.btn-gold {
+  background: var(--gold);
+  color: #080808;
 }
+.btn-gold:hover { background: var(--gold-light); }
 
-.btn-ghost {
-  display: inline-block;
-  border: 1px solid #c9a84c;
-  color: #c9a84c;
-  font-family: var(--font-display);
-  font-size: 1rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  padding: 0.875rem 2.5rem;
-  text-decoration: none;
-  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
-  font-weight: 400;
+.btn-outline {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  opacity: 0.85;
 }
-
-.btn-ghost:hover {
-  background: #c9a84c;
-  color: #0a0a0a;
-  transform: translateY(-2px);
-}
-
-/* GSAP initial hidden state for no-JS fallback */
-.gsap-reveal {
+.btn-outline:hover {
+  background: var(--gold);
+  color: #080808;
   opacity: 1;
 }
 
-.js-loaded .gsap-reveal {
-  opacity: 0;
-}
-
-/* Service card */
-.service-card {
-  border: 1px solid rgba(201, 168, 76, 0.15);
-  background: #111111;
+/* ─── Service / feature cards ─────────────────────────── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
   transition: border-color 0.3s ease, transform 0.3s ease;
 }
-
-.service-card:hover {
-  border-color: rgba(201, 168, 76, 0.5);
-  transform: translateY(-4px);
+.card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-3px);
 }
+
+/* ─── Section label ───────────────────────────────────── */
+.section-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+}
+
+/* ─── Noise texture ───────────────────────────────────── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  opacity: 0.55;
+}
+
+/* ─── GSAP reveal initial states ──────────────────────── */
+.will-reveal { opacity: 0; transform: translateY(32px); }
+.will-reveal-fast { opacity: 0; transform: translateY(16px); }

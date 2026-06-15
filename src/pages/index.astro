@@ -1,169 +1,515 @@
 ---
 import Layout from '../layouts/Layout.astro';
-
-const BOOK_URL =
-  'https://www.fresha.com/en-GB/a/area-67-barbershop-wicklow-wentworth-place-itdehli1/booking?menu=true&share=true&pId=2851656&dppub=true';
-
-const callouts = [
-  { label: 'Skin Fades', icon: '✦', desc: 'Precision low to high fades, expertly blended for a clean finish.' },
-  { label: 'Classic Cuts', icon: '✦', desc: 'Timeless styles executed with skill — sharp, refined, effortless.' },
-  { label: 'Beard Grooming', icon: '✦', desc: 'Shape, trim and condition for a crisp, well-defined beard.' },
-];
-
-const testimonial = {
-  quote: "Best barber in Wicklow, hands down. Walked in, walked out looking like a different person. The attention to detail is unreal.",
-  author: "Conor M.",
-  role: "Regular Client",
-};
+const BOOK_URL = 'https://www.fresha.com/en-GB/a/area-67-barbershop-wicklow-wentworth-place-itdehli1/booking?menu=true&share=true&pId=2851656&dppub=true';
 ---
 
-<Layout title="Home">
-  <!-- HERO -->
-  <section class="hero-section relative min-h-screen flex items-center justify-center overflow-hidden">
-    <!-- Background grid -->
-    <div class="hero-bg absolute inset-0 will-change-transform">
-      <!-- Dark gradient background -->
-      <div class="absolute inset-0 bg-gradient-to-b from-[#0a0a0a] via-[#0d0d0d] to-[#0a0a0a]"></div>
-      <!-- Gold grid accent -->
-      <div
-        class="absolute inset-0"
-        style="background-image: linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px); background-size: 80px 80px;"
-      ></div>
-      <!-- Radial spotlight -->
-      <div
-        class="absolute inset-0"
-        style="background: radial-gradient(ellipse 60% 50% at 50% 40%, rgba(201,168,76,0.06) 0%, transparent 70%);"
-      ></div>
-    </div>
+<style>
+  /* ── HERO ───────────────────────────────────── */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    padding-bottom: 5rem;
+  }
 
-    <!-- Content -->
-    <div class="relative z-10 text-center px-6 max-w-6xl mx-auto pt-20">
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 60% 30%, rgba(201,168,76,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 70% at 10% 80%, rgba(201,168,76,0.04) 0%, transparent 55%),
+      linear-gradient(175deg, #0c0c0c 0%, #080808 60%, #050505 100%);
+  }
+  .hero-bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+  /* Fade grid at bottom */
+  .hero-bg-grid::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 40%;
+    background: linear-gradient(to bottom, transparent, #080808);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 5vw, 5rem);
+    width: 100%;
+  }
+
+  .hero-overline {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .hero-overline-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.45em;
+    color: #c9a84c;
+    opacity: 0;
+  }
+  .hero-overline-line {
+    height: 1px;
+    width: 3rem;
+    background: rgba(201,168,76,0.35);
+    flex-shrink: 0;
+  }
+
+  .hero-wordmark {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5.5rem, 18vw, 16rem);
+    line-height: 0.88;
+    letter-spacing: -0.01em;
+    color: #f5f0e8;
+    display: block;
+    overflow: hidden;
+  }
+  .hero-wordmark-67 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5.5rem, 18vw, 16rem);
+    line-height: 0.88;
+    letter-spacing: -0.01em;
+    background: linear-gradient(140deg, #e8d49e 0%, #c9a84c 45%, #a07828 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+  }
+  .hero-wordmark-inner { display: block; transform: translateY(100%); }
+
+  .hero-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.75rem 0;
+    opacity: 0;
+  }
+  .hero-divider-bar {
+    height: 1px;
+    width: 3.5rem;
+    background: rgba(201,168,76,0.3);
+  }
+  .hero-divider-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.45em;
+    color: rgba(201,168,76,0.5);
+    text-transform: uppercase;
+  }
+
+  .hero-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.6rem, 3.5vw, 3rem);
+    letter-spacing: 0.04em;
+    color: rgba(245,240,232,0.9);
+    line-height: 1.1;
+    max-width: 30rem;
+    overflow: hidden;
+    opacity: 0;
+  }
+  .hero-headline-inner { display: block; transform: translateY(100%); }
+
+  .hero-sub {
+    font-size: 0.875rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.4);
+    margin-top: 0.75rem;
+    opacity: 0;
+  }
+
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    opacity: 0;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    right: clamp(1.25rem, 5vw, 5rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+  }
+  .scroll-hint-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    color: rgba(201,168,76,0.4);
+    writing-mode: vertical-rl;
+  }
+  .scroll-hint-line {
+    width: 1px;
+    height: 3.5rem;
+    background: linear-gradient(to bottom, rgba(201,168,76,0.4), transparent);
+  }
+
+  /* ── SPECIALTIES ────────────────────────────── */
+  .specs {
+    background: #0a0a0a;
+    border-top: 1px solid rgba(201,168,76,0.08);
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+    padding-block: clamp(4rem, 8vw, 7rem);
+    overflow: hidden;
+  }
+  .specs-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
+  .specs-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    letter-spacing: 0.04em;
+    color: #f5f0e8;
+    margin-top: 0.75rem;
+  }
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(201,168,76,0.08);
+  }
+  @media (max-width: 767px) {
+    .specs-grid { grid-template-columns: 1fr; }
+  }
+  .spec-item {
+    background: #0a0a0a;
+    padding: 3rem 2.5rem;
+    text-align: center;
+    transition: background 0.3s ease;
+  }
+  .spec-item:hover { background: #111111; }
+  .spec-icon {
+    font-size: 1.25rem;
+    color: #c9a84c;
+    margin-bottom: 1.25rem;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+  .spec-item:hover .spec-icon { transform: scale(1.15); }
+  .spec-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.1em;
+    color: #f5f0e8;
+    margin-bottom: 0.75rem;
+  }
+  .spec-rule {
+    width: 2.5rem;
+    height: 1px;
+    background: rgba(201,168,76,0.3);
+    margin-inline: auto;
+    margin-bottom: 0.75rem;
+  }
+  .spec-desc {
+    font-size: 0.875rem;
+    color: rgba(245,240,232,0.55);
+    line-height: 1.7;
+  }
+
+  /* ── TESTIMONIAL ────────────────────────────── */
+  .testimonial {
+    background: #111111;
+    padding-block: clamp(5rem, 10vw, 9rem);
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+    overflow: hidden;
+  }
+  .testimonial-inner {
+    max-width: 820px;
+    margin-inline: auto;
+    text-align: center;
+  }
+  .testimonial-mark {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    line-height: 0.7;
+    color: #c9a84c;
+    opacity: 0.6;
+    margin-bottom: 2rem;
+    display: block;
+  }
+  .testimonial-quote {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.6rem, 3.5vw, 2.75rem);
+    letter-spacing: 0.03em;
+    color: #f5f0e8;
+    line-height: 1.15;
+    margin-bottom: 2.5rem;
+  }
+  .testimonial-author {
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #c9a84c;
+    display: block;
+    margin-bottom: 0.3rem;
+    font-weight: 500;
+  }
+  .testimonial-role {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: rgba(245,240,232,0.3);
+    text-transform: uppercase;
+  }
+  .testimonial-dividers {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+  }
+  .t-line {
+    width: 3rem;
+    height: 1px;
+    background: rgba(201,168,76,0.3);
+  }
+
+  /* ── CTA STRIP ──────────────────────────────── */
+  .cta-strip {
+    position: relative;
+    padding-block: clamp(5rem, 10vw, 10rem);
+    overflow: hidden;
+  }
+  .cta-strip-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 50% at 50% 50%, rgba(201,168,76,0.05) 0%, transparent 70%);
+  }
+  .cta-strip-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 700px;
+    margin-inline: auto;
+  }
+  .cta-strip-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    letter-spacing: 0.03em;
+    color: #f5f0e8;
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .cta-strip-sub {
+    font-size: 1rem;
+    color: rgba(245,240,232,0.5);
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+</style>
+
+<Layout title="Home">
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Hero">
+    <div class="hero-bg"></div>
+    <div class="hero-bg-grid"></div>
+
+    <div class="hero-content">
       <!-- Overline -->
-      <p class="font-display text-[#c9a84c] tracking-[0.4em] text-sm mb-6 opacity-0 hero-cta" style="opacity:0">
-        EST. 2023 — WICKLOW TOWN
-      </p>
+      <div class="hero-overline" id="hero-overline">
+        <div class="hero-overline-line"></div>
+        <span class="hero-overline-text" id="hero-overline-text">Est. 2023 &mdash; Wicklow Town, Ireland</span>
+        <div class="hero-overline-line"></div>
+      </div>
 
       <!-- Wordmark -->
-      <div class="mb-4">
-        <span class="font-display text-[clamp(5rem,18vw,14rem)] leading-[0.9] text-white tracking-tight block" aria-hidden="true">
-          AREA
+      <div aria-label="Area 67">
+        <span class="hero-wordmark" aria-hidden="true">
+          <span class="hero-wordmark-inner" id="word-area">AREA</span>
         </span>
-        <span class="font-display text-[clamp(5rem,18vw,14rem)] leading-[0.9] text-gold-gradient tracking-tight block">
-          67
+        <span class="hero-wordmark-67" aria-hidden="true">
+          <span class="hero-wordmark-inner" id="word-67">67</span>
         </span>
       </div>
 
       <!-- Divider -->
-      <div class="flex items-center justify-center gap-4 mb-8">
-        <div class="h-px w-16 bg-[#c9a84c]/40"></div>
-        <span class="font-display text-[#c9a84c]/60 text-xs tracking-[0.4em]">BARBERSHOP</span>
-        <div class="h-px w-16 bg-[#c9a84c]/40"></div>
+      <div class="hero-divider" id="hero-divider">
+        <div class="hero-divider-bar"></div>
+        <span class="hero-divider-label">Barbershop</span>
+        <div class="hero-divider-bar"></div>
       </div>
 
-      <!-- Hero Headline -->
-      <h1 class="hero-headline font-display text-[clamp(1.5rem,4vw,3.5rem)] text-white leading-tight mb-6 max-w-4xl mx-auto" style="opacity:0">
-        Sharp cuts. Clean fades. Wicklow's finest.
+      <!-- Headline -->
+      <h1 class="hero-headline" id="hero-headline" aria-label="Sharp cuts. Clean fades. Wicklow's finest.">
+        <span class="hero-headline-inner" id="hero-headline-inner">Sharp cuts. Clean fades. Wicklow's finest.</span>
       </h1>
 
       <!-- Sub -->
-      <p class="hero-sub text-white/60 text-lg tracking-wide mb-10" style="opacity:0">
-        Wentworth Place, Wicklow Town
-      </p>
+      <p class="hero-sub" id="hero-sub">Wentworth Place, Wicklow Town</p>
 
-      <!-- CTA -->
-      <div class="hero-cta flex flex-col sm:flex-row gap-4 justify-center items-center" style="opacity:0">
-        <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" class="btn-primary text-base px-10 py-4">
+      <!-- CTAs -->
+      <div class="hero-ctas" id="hero-ctas">
+        <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" class="btn btn-gold">
           Book Your Cut
         </a>
-        <a href="/services" class="btn-ghost text-base px-10 py-4">
+        <a href="/services" class="btn btn-outline">
           View Services
         </a>
       </div>
+    </div>
 
-      <!-- Scroll indicator -->
-      <div class="mt-20 flex justify-center">
-        <div class="flex flex-col items-center gap-2 text-white/30">
-          <span class="font-display text-xs tracking-[0.3em]">SCROLL</span>
-          <div class="w-px h-12 bg-gradient-to-b from-[#c9a84c]/40 to-transparent animate-pulse"></div>
-        </div>
-      </div>
+    <!-- Scroll hint -->
+    <div class="scroll-hint" id="scroll-hint" aria-hidden="true">
+      <span class="scroll-hint-text">Scroll</span>
+      <div class="scroll-hint-line"></div>
     </div>
   </section>
 
   <!-- SPECIALTIES -->
-  <section class="py-24 px-6 border-t border-white/5">
-    <div class="max-w-7xl mx-auto">
-      <div class="text-center mb-16 reveal-title" style="opacity:0">
-        <p class="font-display text-[#c9a84c] tracking-[0.3em] text-sm mb-4">WHAT WE DO</p>
-        <h2 class="font-display text-[clamp(2rem,5vw,4rem)] text-white">Our Specialties</h2>
+  <section class="specs" aria-label="Our specialties">
+    <div class="wrap">
+      <div class="specs-header will-reveal">
+        <span class="section-label">What We Do</span>
+        <h2 class="specs-title">Our Specialties</h2>
       </div>
-
-      <div class="reveal-stagger grid grid-cols-1 md:grid-cols-3 gap-px bg-white/5">
-        {
-          callouts.map(({ label, icon, desc }) => (
-            <div class="reveal-item service-card p-10 text-center bg-[#0a0a0a] group">
-              <div class="text-[#c9a84c] text-3xl mb-6 group-hover:scale-110 transition-transform duration-300">
-                {icon}
-              </div>
-              <h3 class="font-display text-2xl text-white tracking-widest mb-4">{label}</h3>
-              <div class="w-10 h-px bg-[#c9a84c]/40 mx-auto mb-4"></div>
-              <p class="text-white/60 text-sm leading-relaxed">{desc}</p>
-            </div>
-          ))
-        }
+      <div class="specs-grid">
+        {[
+          { name: 'Skin Fades', icon: '✦', desc: 'Precision low to high fades, expertly blended for a clean, seamless finish.' },
+          { name: 'Classic Cuts', icon: '✦', desc: 'Timeless styles executed with mastery — sharp, refined, effortless.' },
+          { name: 'Beard Grooming', icon: '✦', desc: 'Shape, trim and condition for a crisp, well-defined beard every time.' },
+        ].map(({ name, icon, desc }) => (
+          <div class="spec-item will-reveal">
+            <span class="spec-icon">{icon}</span>
+            <h3 class="spec-name">{name}</h3>
+            <div class="spec-rule"></div>
+            <p class="spec-desc">{desc}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
   <!-- TESTIMONIAL -->
-  <section class="py-24 px-6 bg-[#111111] border-t border-b border-white/5">
-    <div class="max-w-4xl mx-auto text-center gsap-reveal" style="opacity:0">
-      <div class="text-[#c9a84c] text-5xl font-display mb-8 leading-none">"</div>
-      <blockquote class="font-display text-[clamp(1.4rem,3vw,2.5rem)] text-white leading-snug mb-8 tracking-wide">
-        {testimonial.quote}
-      </blockquote>
-      <div class="flex items-center justify-center gap-4">
-        <div class="h-px w-12 bg-[#c9a84c]/40"></div>
-        <div>
-          <p class="text-[#c9a84c] font-display tracking-widest text-sm">{testimonial.author}</p>
-          <p class="text-white/40 text-xs tracking-widest mt-1">{testimonial.role}</p>
+  <section class="testimonial" aria-label="Client testimonial">
+    <div class="wrap">
+      <div class="testimonial-inner will-reveal">
+        <span class="testimonial-mark" aria-hidden="true">"</span>
+        <blockquote class="testimonial-quote">
+          Best barber in Wicklow, hands down. Walked in, walked out looking like a different person. The attention to detail is unreal.
+        </blockquote>
+        <div class="testimonial-dividers">
+          <div class="t-line"></div>
+          <div>
+            <span class="testimonial-author">Conor M.</span>
+            <span class="testimonial-role">Regular Client</span>
+          </div>
+          <div class="t-line"></div>
         </div>
-        <div class="h-px w-12 bg-[#c9a84c]/40"></div>
       </div>
     </div>
   </section>
 
-  <!-- BOOK SECTION -->
-  <section class="py-32 px-6 relative overflow-hidden">
-    <div
-      class="absolute inset-0"
-      style="background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(201,168,76,0.05) 0%, transparent 70%);"
-    ></div>
-    <div class="relative z-10 max-w-3xl mx-auto text-center gsap-reveal" style="opacity:0">
-      <p class="font-display text-[#c9a84c] tracking-[0.4em] text-sm mb-4">READY?</p>
-      <h2 class="font-display text-[clamp(2.5rem,6vw,5rem)] text-white mb-6 leading-tight">
-        Book Your Appointment
-      </h2>
-      <p class="text-white/60 mb-10 text-lg leading-relaxed">
-        Reserve your spot online — quick, easy, no hassle.
-      </p>
-      <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" class="btn-primary text-base px-12 py-5">
-        Book Now on Fresha
-      </a>
+  <!-- CTA STRIP -->
+  <section class="cta-strip" aria-label="Book now">
+    <div class="cta-strip-bg"></div>
+    <div class="wrap">
+      <div class="cta-strip-content will-reveal">
+        <span class="section-label" style="display:block;margin-bottom:0.75rem;">Ready?</span>
+        <h2 class="cta-strip-title">Book Your Appointment</h2>
+        <p class="cta-strip-sub">Reserve your slot online — quick, easy, no waiting on hold.</p>
+        <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="font-size:1.05rem;padding:1.1rem 3.5rem;">
+          Book Now on Fresha
+        </a>
+      </div>
     </div>
   </section>
+
 </Layout>
 
 <script>
-  import { initSmoothScroll } from '../scripts/smooth-scroll';
-  import { initHeroAnimations, initScrollReveal } from '../scripts/animations';
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import Lenis from 'lenis';
 
-  // Make inline opacity:0 elements visible immediately for GSAP to control
-  document.querySelectorAll('[style*="opacity:0"]').forEach((el) => {
-    (el as HTMLElement).style.opacity = '0';
+  gsap.registerPlugin(ScrollTrigger);
+
+  // ── Smooth scroll ────────────────────────────
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!prefersReduced) {
+    const lenis = new Lenis({ lerp: 0.08, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    const raf = (t: number) => { lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+  }
+
+  // ── Hero entrance animations ─────────────────
+  if (!prefersReduced) {
+    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+    // Wordmark slide up from clip
+    tl.to('#word-area', { y: '0%', duration: 0.9 }, 0.1)
+      .to('#word-67',   { y: '0%', duration: 0.9 }, 0.22)
+
+    // Overline
+      .to('#hero-overline-text', { opacity: 1, duration: 0.6 }, 0.55)
+      .to('#hero-divider',       { opacity: 1, y: 0, duration: 0.6 }, 0.65)
+
+    // Headline slide up
+      .to('#hero-headline-inner', { y: '0%', duration: 0.8 }, 0.7)
+      .to('#hero-headline',       { opacity: 1, duration: 0.1 }, 0.7)
+
+    // Sub + CTAs
+      .to('#hero-sub',  { opacity: 1, y: 0, duration: 0.6 }, 0.9)
+      .to('#hero-ctas', { opacity: 1, y: 0, duration: 0.6 }, 1.0)
+
+    // Scroll hint
+      .to('#scroll-hint', { opacity: 1, duration: 0.6 }, 1.3);
+
+    // Parallax hero bg
+    gsap.to('.hero-bg', {
+      yPercent: 18,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.hero',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: true,
+      },
+    });
+  } else {
+    // No-motion: just show everything
+    gsap.set(['#word-area','#word-67'], { y: '0%' });
+    gsap.set(['#hero-overline-text','#hero-divider','#hero-headline','#hero-sub','#hero-ctas','#scroll-hint'], { opacity: 1 });
+  }
+
+  // ── Scroll reveals ───────────────────────────
+  document.querySelectorAll<HTMLElement>('.will-reveal').forEach((el) => {
+    if (prefersReduced) {
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+      return;
+    }
+    gsap.to(el, {
+      opacity: 1,
+      y: 0,
+      duration: 0.8,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: el,
+        start: 'top 83%',
+        once: true,
+      },
+    });
   });
-
-  initSmoothScroll();
-  initHeroAnimations();
-  initScrollReveal();
 </script>

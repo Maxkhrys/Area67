@@ -10,7 +10,7 @@ interface Props {
 
 const {
   title,
-  description = 'Area 67 Barbershop — Sharp cuts, clean fades, beard grooming. Located in Wentworth Place, Wicklow Town.',
+  description = 'Area 67 Barbershop — Sharp cuts, clean fades, beard grooming. Wentworth Place, Wicklow Town.',
 } = Astro.props;
 ---
 
@@ -25,29 +25,22 @@ const {
     <meta name="generator" content={Astro.generator} />
     <title>{title} | Area 67 Barbershop</title>
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500&display=swap"
       rel="stylesheet"
     />
 
-    <!-- Open Graph -->
     <meta property="og:title" content={`${title} | Area 67 Barbershop`} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
   </head>
-  <body class="noise">
+  <body>
     <Nav />
     <main>
       <slot />
     </main>
     <Footer />
-
-    <script>
-      // Mark body as JS-loaded for GSAP reveal
-      document.body.classList.add('js-loaded');
-    </script>
   </body>
 </html>
